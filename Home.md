@@ -10,7 +10,7 @@ The sensitivities of the augmented model variables are used to draw conclusions 
 of the other "original" model parameters' sensitivities. The MVA method is already successfully 
 tested with two global SA methods: the variance-based Sobol' method and the moment-independent PAWN method. 
 
-## Step-by-step tutorial
+## Step-by-step Tutorial
 ToDo
 
 ## Examples
