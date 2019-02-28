@@ -7,5 +7,5 @@ This project was funded under the Floodnet program.
 Table of contents
 
 - [[Home]]
-- [[Step-by-step Tutorial]]
+- [[Step-by-Step Tutorial]]
 - [[Examples]]
