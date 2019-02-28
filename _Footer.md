@@ -1,6 +1,6 @@
 <p align="center">
-   <img src="https://github.com/julemai/MVA/wiki/images/logos/UW_logo_horizontal.png" width="9%" height="9%" hspace="5"/>
-   <img src="https://github.com/julemai/MVA/wiki/images/logos/FloodNet_logo.png" width="6%" height="6%"/>
+   <img src="https://github.com/julemai/MVA/wiki/images/logos/UW_logo_horizontal.png" height="6%" hspace="5"/>
+   <img src="https://github.com/julemai/MVA/wiki/images/logos/FloodNet_logo.png" height="6%"/>
 <br>
    &copy; 2019 - Model Variable Augmentation (MVA) - juliane.mai@uwaterloo.ca
 </p>
