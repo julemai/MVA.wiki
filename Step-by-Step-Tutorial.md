@@ -8,7 +8,7 @@ An example calling sequence to create 1000 parameter sets with one uniform and o
 python create_parameter_sets.py -n 1000 \
                                 -d [[uniform,0.1,0.4],[gaussian,0.0,2.0]] \
                                 -m [sobol]
-                                -o parameter_sets.out
+                                -o parameter_sets
 ```
 
 #### Number of parameter sets: [mandatory flag -n]
@@ -19,7 +19,7 @@ You need to specify the kind of distribution for each of your original model par
 There are two methods available right now in this framework- the variance-based sensitivity method of Sobol' [] and the moment-independent method of PAWN.
 
 #### Output file: [mandatory flag -o]
-Lastly, you need to specify the name of the file where the sampled parameter will be stored. The column delimiter within the file will be blanks. The number of columns is the number of parameters you have specified. The number of lines equals the number of parameter sets (see flag `-n`). The filename can include a relative or absolute path. In the example below the file named `parameter_sets.out` will be created next to the script. It will also create a file called `parameter_sets_augmented.out` which will contain the sampled three augmented parameters. We will need that file later in section [Calculate augmented model outputs](https://github.com/julemai/MVA/wiki/Step-by-Step-Tutorial#calculate-augmented-model-outputs).
+Lastly, you need to specify the basename of the file where the sampled parameter will be stored. The column delimiter within the file will be blanks. The number of columns is the number of parameters you have specified. The number of lines equals the number of parameter sets (see flag `-n`). The filename can include a relative or absolute path. In the example below the file named `parameter_sets_original.out` will be created next to the script. It will also create a file called `parameter_sets_augmented.out` which will contain the sampled three augmented parameters. We will need that file later in section [Calculate augmented model outputs](https://github.com/julemai/MVA/wiki/Step-by-Step-Tutorial#calculate-augmented-model-outputs).
 
 ## Run your model
 You will now need to run your model and provide the model outputs in a text file (e.g., with name `model_output_original.out`). Each line of the file needs to contain as many lines as the number of parameter sets you had chosen before (see flag `-n` in `create_parameter_sets.py`). Right now only one-dimensional model outputs are supported. This means only the first value per line is taken into account; all the others are ignored. Blanks as column delimiters are expected.
