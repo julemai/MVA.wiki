@@ -3,12 +3,12 @@ This tutorial is to demonstrate how to derive MVA derived sensitivity indexes an
 ## Create parameter sets
 First you need to create parameter sets to run your model and later calculate the augmented model outputs. For the latter, no further model runs are required; only the model runs with the original model parameters will be used here.
 
-An example calling sequence to create parameter sets is:
+An example calling sequence to create 1000 parameter sets with one uniform and one Gaussian distributed parameter to perform a Sobol' sensitivity analysis is:
 ```
 python create_parameter_sets.py -n 1000 \
-                               -d [[uniform,0.1,0.4],[gaussian,0.0,2.0]] \
-                               -m [sobol]
-                               -o parameter_sets.out
+                                -d [[uniform,0.1,0.4],[gaussian,0.0,2.0]] \
+                                -m [sobol]
+                                -o parameter_sets.out
 ```
 
 #### Number of parameter sets: [mandatory flag -n]
