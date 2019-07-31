@@ -47,9 +47,12 @@ python run_model.py -i parameter_sets_original.out \
 ## Calculate augmented model outputs
 ```python
 python calculate_augmented_model_outputs.py \
-                               -o model_output_original.out \
+                               -i model_output_original.out \
                                -a parameter_sets_augmented.out \
+                               -o model_output_augmented.out \
                                -d 0.1
+
+>>> wrote:   'model_output_augmented.out'
 ```
 
 ## Derive sensitivity indexes of original and augmented parameters
