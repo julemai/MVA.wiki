@@ -24,6 +24,11 @@ Lastly, you need to specify the basename of the file where the sampled parameter
 ## Run your model
 You will now need to run your model and provide the model outputs in a text file (e.g., with name `model_output_original.out`). Each line of the file needs to contain as many lines as the number of parameter sets you had chosen before (see flag `-n` in `create_parameter_sets.py`). Right now only one-dimensional model outputs are supported. This means only the first value per line is taken into account; all the others are ignored. Blanks as column delimiters are expected.
 
+```
+python run_model.py -i parameter_sets_original.out \
+                    -o model_output_original.out
+```
+
 ## Calculate augmented model outputs
 ```
 python calculate_augmented_model_outputs.py \
