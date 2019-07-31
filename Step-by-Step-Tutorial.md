@@ -1,4 +1,4 @@
-This tutorial is to demonstrate how to derive MVA derived sensitivity indexes and giving some guidance how to interpret these results. The mathematical background and detailed explanations can be found in our [publication](https://agupubs.onlinelibrary.wiley.com/journal/19447973).
+This tutorial is to demonstrate how to derive MVA derived sensitivity indexes and giving some guidance how to interpret these results. The mathematical background and detailed explanations can be found in our [publication](https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2018WR023382).
 
 ## Create parameter sets
 First you need to create parameter sets to run your model and later calculate the augmented model outputs. For the latter, no further model runs are required; only the model runs with the original model parameters will be used here.
