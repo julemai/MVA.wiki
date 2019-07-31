@@ -9,6 +9,9 @@ python create_parameter_sets.py -n 1000 \
                                 -d [['uniform',0.1,0.4],['gaussian',0.0,2.0]] \
                                 -m ['pawn',50]
                                 -o parameter_sets
+
+>>> wrote:   'parameter_sets_original.out'
+>>> wrote:   'parameter_sets_augmented.out'
 ```
 or a calling sequence for a Sobol' sensitivity analysis with three parameters that are all uniformly distributed between -pi and pi:
 ```python
@@ -16,6 +19,9 @@ python create_parameter_sets.py -n 1000 \
                                 -d [['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159]] \
                                 -m ['sobol']
                                 -o parameter_sets
+
+>>> wrote:   'parameter_sets_original.out'
+>>> wrote:   'parameter_sets_augmented.out'
 ```
 
 #### Number of parameter sets: [mandatory flag -n]
@@ -34,6 +40,8 @@ You will now need to run your model and provide the model outputs in a text file
 ```python
 python run_model.py -i parameter_sets_original.out \
                     -o model_output_original.out
+
+>>> wrote:   'model_output_original.out'
 ```
 
 ## Calculate augmented model outputs
