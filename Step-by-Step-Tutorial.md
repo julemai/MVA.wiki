@@ -6,14 +6,14 @@ First you need to create parameter sets to run your model and later calculate th
 An example calling sequence to create 1000 parameter sets with one uniform and one Gaussian distributed parameter to perform a PAWN sensitivity analysis with 50 samples for each CDF is:
 ```python
 python create_parameter_sets.py -n 1000 \
-                                -d [[uniform,0.1,0.4],[gaussian,0.0,2.0]] \
+                                -d [['uniform',0.1,0.4],['gaussian',0.0,2.0]] \
                                 -m ['pawn',50]
                                 -o parameter_sets
 ```
 or a calling sequence for a Sobol' sensitivity analysis with three parameters that are all uniformly distributed between -pi and pi:
 ```python
 python create_parameter_sets.py -n 1000 \
-                                -d [[uniform,-3.14159,3.14159],[uniform,-3.14159,3.14159],[uniform,-3.14159,3.14159]] \
+                                -d [['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159]] \
                                 -m ['sobol']
                                 -o parameter_sets
 ```
