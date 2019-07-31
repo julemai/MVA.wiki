@@ -54,6 +54,8 @@ python calculate_augmented_model_outputs.py \
                                -i model_output_original.out \
                                -a parameter_sets_augmented.out \
                                -o model_output_augmented.out \
+                               -n 1000
+                               -m ['sobol']
                                -d 0.1
 
 >>> wrote:   'model_output_augmented.out'
