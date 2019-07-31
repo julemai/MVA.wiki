@@ -37,12 +37,16 @@ Lastly, you need to specify the basename of the file where the sampled parameter
 ## Run your model
 Now you will now need to run your model with the previously sampled parameter sets stored in a text file. Provide the name of this file with mandatory flay `-i`. The (scalar) model outputs need to be stored in a text file. Specify the name of this file with mandatory flag `-o`. The number of lines in the output file need to be the same as the number of lines in the input file, i.e. you need to derive the model output for each parameter set.
 
+The example model used here is the Ishigami-Homa function (Ishigami and Homa, 1990) which requires three model parameters that are uniformly distributed between -pi and pi. The calling sequence to derive the model outputs and store them in a file is:
+
 ```python
 python run_model.py -i parameter_sets_original.out \
                     -o model_output_original.out
 
 >>> wrote:   'model_output_original.out'
 ```
+
+This is the main function you need to adjust for your own purposes.
 
 ## Calculate augmented model outputs
 ```python
