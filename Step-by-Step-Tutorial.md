@@ -70,9 +70,12 @@ python calculate_augmented_model_outputs.py \
 ## Derive sensitivity indexes of original and augmented parameters
 ```python
 python derive_sensitivity_indexes.py \
-                               -o model_output_original.out \
-                               -a parameter_sets_augmented.out \
-                               -d 0.1
+                               -i model_output_augmented.out \
+                               -o sensitivity_indexes_augmented.out \
+                               -n 1000 \
+                               -m ['sobol']
+
+>>> wrote:   'sensitivity_indexes_augmented.out'
 ```
 
 
