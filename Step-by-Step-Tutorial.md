@@ -3,7 +3,7 @@ This tutorial is to demonstrate how to derive MVA derived sensitivity indexes an
 ## Create parameter sets
 First you need to create parameter sets to run your model and later calculate the augmented model outputs. For the latter, no further model runs are required; only the model runs with the original model parameters will be used here.
 
-An example calling sequence to create 1000 parameter sets with one uniform and one Gaussian distributed parameter to perform a PAWN sensitivity analysis with 50 conditioning values used ('n' in Piaonosi & Wagener, 2015) and a delta for MVA of 0.1 is:
+An example calling sequence to create 1000 parameter sets with one uniform and one Gaussian distributed parameter to perform a PAWN sensitivity analysis with 50 conditioning values used ('n' in [Piaonosi & Wagener, 2015](https://doi.org/10.1016/j.envsoft.2015.01.004)) and a delta for MVA of 0.1 is:
 ```python
 python 1_create_parameter_sets.py \
               -n 1000 \
@@ -29,7 +29,7 @@ python 1_create_parameter_sets.py \
 ```
 
 #### Number of parameter sets: [mandatory flag -n]
-You will need to specify the number of parameter sets `nsets` you want to use. Note, that the larger the number of parameter sets the more reliable your sensitivity index estimates will be. The number of model runs required depends on the sensitivity method you will choose. For the Sobol' method it is `nsets*(npara+2)`, for the PAWN method it is `nsets*(Nf*npara+1)`. `nsets` is the number of parameter sets (specified with `-n`), `npara` is the number of parameters (specified with `-d`), `Nf` is the number of conditioning values used for the PAWN method only (given via `-m` option by `[pawn,Nf]`). `Nf` corresponds to the parameter `n` in [Pianosi & Wagener, 2015](https://doi.org/10.1016/j.envsoft.2015.01.004).
+You will need to specify the number of parameter sets `nsets` you want to use. Note, that the larger the number of parameter sets the more reliable your sensitivity index estimates will be. The number of model runs required depends on the sensitivity method you will choose. For the Sobol' method it is `nsets*(npara+2)`, for the PAWN method it is `nsets*(Nf*npara+1)`. `nsets` is the number of parameter sets (specified with `-n`), `npara` is the number of parameters (specified with `-d`), `Nf` is the number of conditioning values used for the PAWN method only (given via `-m` option by `[pawn,Nf]`). `Nf` corresponds to the parameter `n` in [Pianosi & Wagener (2015)](https://doi.org/10.1016/j.envsoft.2015.01.004).
 #### Distribution of parameters: [mandatory flag -d]
 You need to specify the kind of distribution for each of your original model parameters. So far, we support `uniform` and `gaussian`. For `uniform`, you need to specify the lower and upper bound while for `gaussian` the mean and standard deviation of the Gaussian distribution need to be given. Parameters are assumed to be independent. The below example expects the model to be dependent on two parameters: one uniform distributed between 0.1 and 0.4 and one Gaussian distributed with zero mean and standard deviation of 2.0 (variance of 4.0).
 #### Delta for MVA: [mandatory flag -e]
