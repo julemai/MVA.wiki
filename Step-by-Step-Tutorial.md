@@ -68,6 +68,7 @@ python 3_calculate_augmented_model_outputs.py \
 ```
 
 ## Derive sensitivity indexes of original and augmented parameters
+The last step is to derive the sensitivity index estimates of the previously derived augmented model outputs (flag `-I`) and save them in a file (flag `-o`). The number of reference parameter sets needs to be specified (flag `-n`) as well as the method to be used to derive the sensitivity index estimates (flag `-m`). Please make sure that the given parameters are consistent with the ones you have used in the previous steps.
 ```python
 python 4_derive_sensitivity_indexes.py \
                                -i model_output_augmented.out \
