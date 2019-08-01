@@ -5,7 +5,7 @@ First you need to create parameter sets to run your model and later calculate th
 
 An example calling sequence to create 1000 parameter sets with one uniform and one Gaussian distributed parameter to perform a PAWN sensitivity analysis with 50 samples for each CDF and a delta for MVA of 0.1 is:
 ```python
-python create_parameter_sets.py -n 1000 \
+python 1_create_parameter_sets.py -n 1000 \
                                 -d [['uniform',0.1,0.4],['gaussian',0.0,2.0]] \
                                 -e 0.1 \
                                 -m ['pawn',50] \
@@ -16,7 +16,7 @@ python create_parameter_sets.py -n 1000 \
 ```
 or a calling sequence for a Sobol' sensitivity analysis with three parameters that are all uniformly distributed between -pi and pi and a delta for MVA of 0.1 is:
 ```python
-python create_parameter_sets.py -n 1000 \
+python 1_create_parameter_sets.py -n 1000 \
                                 -d [['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159]] \
                                 -e 0.1 \
                                 -m ['sobol'] \
@@ -44,7 +44,7 @@ Now you will now need to run your model with the previously sampled parameter se
 The example model used here is the Ishigami-Homa function (Ishigami and Homa, 1990) which requires three model parameters that are uniformly distributed between -pi and pi. The calling sequence to derive the model outputs and store them in a file is:
 
 ```python
-python run_model.py -i parameter_sets_original.out \
+python 2_run_model.py -i parameter_sets_original.out \
                     -o model_output_original.out
 
 >>> wrote:   'model_output_original.out'
@@ -56,7 +56,7 @@ This is the main function you need to adjust for your own purposes.
 The next step is to determine the augmented model outputs y<sub>MVA</sub> as described in Eq. 2 of Mai & Tolson (2019). Therefore, you need to provide the original model outputs (flag `-i`), the values for the augmented variables that were sampled in [step 1](https://github.com/julemai/MVA/wiki/Step-by-Step-Tutorial#create-parameter-sets) (flag `-a`), a name of a file you'd like to store the augmented model outputs in (flag `-o`), the MVA parameter delta (flag `-e`), the number of parameter sets used for sampling (flag `-n`), and the method you want to use for the sensitivity index estimation (flag `-m`). Please make sure that the given parameters are consistent with the ones you have used in the previous steps.
 
 ```python
-python calculate_augmented_model_outputs.py \
+python 3_calculate_augmented_model_outputs.py \
                                -i model_output_original.out \
                                -a parameter_sets_augmented.out \
                                -o model_output_augmented.out \
@@ -69,7 +69,7 @@ python calculate_augmented_model_outputs.py \
 
 ## Derive sensitivity indexes of original and augmented parameters
 ```python
-python derive_sensitivity_indexes.py \
+python 4_derive_sensitivity_indexes.py \
                                -i model_output_augmented.out \
                                -o sensitivity_indexes_augmented.out \
                                -n 1000 \
