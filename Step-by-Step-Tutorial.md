@@ -5,22 +5,24 @@ First you need to create parameter sets to run your model and later calculate th
 
 An example calling sequence to create 1000 parameter sets with one uniform and one Gaussian distributed parameter to perform a PAWN sensitivity analysis with 50 samples for each CDF and a delta for MVA of 0.1 is:
 ```python
-python 1_create_parameter_sets.py -n 1000 \
-                                -d [['uniform',0.1,0.4],['gaussian',0.0,2.0]] \
-                                -e 0.1 \
-                                -m ['pawn',50] \
-                                -o parameter_sets
+python 1_create_parameter_sets.py \
+              -n 1000 \
+              -d [['uniform',0.1,0.4],['gaussian',0.0,2.0]] \
+              -e 0.1 \
+              -m ['pawn',50] \
+              -o parameter_sets
 
 >>> wrote:   'parameter_sets_original.out'
 >>> wrote:   'parameter_sets_augmented.out'
 ```
 or a calling sequence for a Sobol' sensitivity analysis with three parameters that are all uniformly distributed between -pi and pi and a delta for MVA of 0.1 is:
 ```python
-python 1_create_parameter_sets.py -n 1000 \
-                                -d [['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159]] \
-                                -e 0.1 \
-                                -m ['sobol'] \
-                                -o parameter_sets
+python 1_create_parameter_sets.py \
+             -n 1000 \
+             -d [['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159]] \
+             -e 0.1 \
+             -m ['sobol'] \
+             -o parameter_sets
 
 >>> wrote:   'parameter_sets_original.out'
 >>> wrote:   'parameter_sets_augmented.out'
@@ -44,8 +46,9 @@ Now you will now need to run your model with the previously sampled parameter se
 The example model used here is the Ishigami-Homa function (Ishigami and Homa, 1990) which requires three model parameters that are uniformly distributed between -pi and pi. The calling sequence to derive the model outputs and store them in a file is:
 
 ```python
-python 2_run_model.py -i parameter_sets_original.out \
-                    -o model_output_original.out
+python 2_run_model.py \
+             -i parameter_sets_original.out \
+             -o model_output_original.out
 
 >>> wrote:   'model_output_original.out'
 ```
@@ -57,12 +60,12 @@ The next step is to determine the augmented model outputs y<sub>MVA</sub> as des
 
 ```python
 python 3_calculate_augmented_model_outputs.py \
-                               -i model_output_original.out \
-                               -a parameter_sets_augmented.out \
-                               -o model_output_augmented.out \
-                               -e 0.1 \
-                               -n 1000 \
-                               -m ['sobol']
+             -i model_output_original.out \
+             -a parameter_sets_augmented.out \
+             -o model_output_augmented.out \
+             -e 0.1 \
+             -n 1000 \
+             -m ['sobol']
 
 >>> wrote:   'model_output_augmented.out'
 ```
@@ -71,13 +74,24 @@ python 3_calculate_augmented_model_outputs.py \
 The last step is to derive the sensitivity index estimates of the previously derived augmented model outputs (flag `-I`) and save them in a file (flag `-o`). The number of reference parameter sets needs to be specified (flag `-n`) as well as the method to be used to derive the sensitivity index estimates (flag `-m`). Please make sure that the given parameters are consistent with the ones you have used in the previous steps.
 ```python
 python 4_derive_sensitivity_indexes.py \
-                               -i model_output_augmented.out \
-                               -o sensitivity_indexes_augmented.out \
-                               -n 1000 \
-                               -m ['sobol']
+             -i model_output_augmented.out \
+             -o sensitivity_indexes_augmented.out \
+             -n 1000 \
+             -m ['sobol']
 
 >>> wrote:   'sensitivity_indexes_augmented.out'
 ```
+The output file for the Ishigami-Homa example based on `n=1000` reference parameter sets, the MVA parameter `delta=0.1`, and the Sobol' method will contain six values each for the Sobol' main effect `Si` and the Sobol' total effect `STi`. The first three sensitivity estimates are for the three model parameters of the Ishigami-Homa function. The last three estimates are for the MVA augmented parameters z<sub>0</sub>, z<sub>1</sub>, and z<sub>2</sub>.
 
+The output should look like:
+```ascii
+# Si                   STi 
+   0.309380910309      0.98514760323 
+   0.000394970960387   0.00089493635691 
+  -0.0706929512498     0.617304388845 
+  0.0                  0.0 
+  -0.000272844674799   0.00319872572818 
+  4.73208517209e-05    0.00346625659534 
+```
 
 ## Analyse your results
