@@ -106,5 +106,3 @@ The output should look like:
   0.095   1.0 
   0.083   1.0 
 ```
-
-## Analyse your results
