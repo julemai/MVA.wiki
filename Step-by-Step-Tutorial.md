@@ -81,7 +81,7 @@ python 4_derive_sensitivity_indexes.py \
 
 >>> wrote:   'sensitivity_indexes_augmented.out'
 ```
-The output file for the Ishigami-Homa example based on `n=1000` reference parameter sets, the MVA parameter `delta=0.1`, and the Sobol' method will contain six values each for the Sobol' main effect `Si` and the Sobol' total effect `STi`. The first three sensitivity estimates are for the three model parameters of the Ishigami-Homa function. The last three estimates are for the MVA augmented parameters z<sub>0</sub>, z<sub>1</sub>, and z<sub>2</sub>.
+The output file for the Ishigami-Homa example based on `n=1000` reference parameter sets, the MVA parameter `delta=0.1`, and the **Sobol' method** will contain six values each for the Sobol' main effect `Si` and the Sobol' total effect `STi`. The first three sensitivity estimates are for the three model parameters of the Ishigami-Homa function. The last three estimates are for the MVA augmented parameters z<sub>0</sub>, z<sub>1</sub>, and z<sub>2</sub>.
 
 The output should look like:
 ```ascii
@@ -92,6 +92,19 @@ The output should look like:
    0.0                 0.0 
   -0.000272844674799   0.00319872572818 
    4.73208517209e-05   0.00346625659534 
+```
+
+The output file for the Ishigami-Homa example based on `n=1000` reference parameter sets, the MVA parameter `delta=0.1`, and the **PAWN' method** using `Nf=10`, `stat='max'`, and `alpha=0.05` will contain six values each for the PAWN sensitivity index and the ratio that the statistic exceeded the critical value of the Kolmogorov-Smirnov test. The first three sensitivity estimates are for the three model parameters of the Ishigami-Homa function. The last three estimates are for the MVA augmented parameters z<sub>0</sub>, z<sub>1</sub>, and z<sub>2</sub>.
+
+The output should look like:
+```ascii
+# PAWN    Influential 
+  0.487   1.0 
+  0.133   1.0 
+  0.299   1.0 
+  0.0     0.0 
+  0.095   1.0 
+  0.083   1.0 
 ```
 
 ## Analyse your results
