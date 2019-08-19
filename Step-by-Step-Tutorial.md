@@ -100,7 +100,7 @@ python 3_calculate_augmented_model_outputs.py -i model_output_original.out -a pa
 python 4_derive_sensitivity_indexes.py -i model_output_augmented.out -o sensitivity_indexes_augmented.out -n 1000 -m ['sobol']
 ```
 
-The output should look like:
+The results are stored in `sensitivity_indexes_augmented.out` and should look like:
 ```ascii
 # Si                   STi 
    0.309380910309      0.98514760323 
@@ -130,7 +130,7 @@ python 4_derive_sensitivity_indexes.py -i model_output_augmented.out -o sensitiv
 
 The output file for the Ishigami-Homa example using the **PAWN' method** contains six values each for the PAWN sensitivity index and the ratio that the statistic exceeded the critical value of the Kolmogorov-Smirnov test. The first three sensitivity estimates are for the three model parameters of the Ishigami-Homa function. The last three estimates are for the MVA augmented parameters z<sub>0</sub>, z<sub>1</sub>, and z<sub>2</sub>.
 
-The output should look like:
+The results are stored in `sensitivity_indexes_augmented.out` and should look like:
 ```ascii
 # PAWN    Influential 
   0.492   1.0 
