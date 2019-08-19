@@ -133,10 +133,10 @@ The output file for the Ishigami-Homa example using the **PAWN' method** contain
 The output should look like:
 ```ascii
 # PAWN    Influential 
-  0.487   1.0 
-  0.133   1.0 
-  0.299   1.0 
+  0.492   1.0 
+  0.151   0.6 
+  0.305   1.0 
   0.0     0.0 
-  0.095   1.0 
-  0.083   1.0 
+  0.029   0.0 
+  0.030   0.0 
 ```
