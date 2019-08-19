@@ -83,6 +83,23 @@ python 4_derive_sensitivity_indexes.py \
 ```
 The output file for the Ishigami-Homa example based on `n=1000` reference parameter sets, the MVA parameter `delta=0.1`, and the **Sobol' method** will contain six values each for the Sobol' main effect `Si` and the Sobol' total effect `STi`. The first three sensitivity estimates are for the three model parameters of the Ishigami-Homa function. The last three estimates are for the MVA augmented parameters z<sub>0</sub>, z<sub>1</sub>, and z<sub>2</sub>.
 
+## Summary: MVA for Sobol' sensitivity analysis
+
+The four modules to run one after the other for a Sobol' sensitivity analysis using 
+* `n=1000` reference parameter sets, and
+*  MVA parameter `delta=0.1`
+are:
+
+```python
+python 1_create_parameter_sets.py -n 1000 -d [['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159]] -e 0.1 -m ['sobol'] -o parameter_sets
+
+python 2_run_model.py -i parameter_sets_original.out -o model_output_original.out
+
+python 3_calculate_augmented_model_outputs.py -i model_output_original.out -a parameter_sets_augmented.out -o model_output_augmented.out -e 0.1 -n 1000 -m ['sobol']
+
+python 4_derive_sensitivity_indexes.py -i model_output_augmented.out -o sensitivity_indexes_augmented.out -n 1000 -m ['sobol']
+```
+
 The output should look like:
 ```ascii
 # Si                   STi 
@@ -94,7 +111,24 @@ The output should look like:
    4.73208517209e-05   0.00346625659534 
 ```
 
-The output file for the Ishigami-Homa example based on `n=1000` reference parameter sets, the MVA parameter `delta=0.1`, and the **PAWN' method** using `Nf=10`, `stat='max'`, and `alpha=0.05` will contain six values each for the PAWN sensitivity index and the ratio that the statistic exceeded the critical value of the Kolmogorov-Smirnov test. The first three sensitivity estimates are for the three model parameters of the Ishigami-Homa function. The last three estimates are for the MVA augmented parameters z<sub>0</sub>, z<sub>1</sub>, and z<sub>2</sub>.
+## Summary: MVA for PAWN sensitivity analysis
+
+The four modules to run one after the other for a PAWN sensitivity analysis using 
+* `n=1000` reference parameter sets, 
+* the MVA parameter `delta=0.1`, and 
+* using the **PAWN' method** with `Nf=10`, `stat='max'`, and `alpha=0.05` 
+are:
+```python
+python 1_create_parameter_sets.py -n 1000 -d [['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159],['uniform',-3.14159,3.14159]] -e 0.1 -m ['pawn',10,'max',0.05] -o parameter_sets
+
+python 2_run_model.py -i parameter_sets_original.out -o model_output_original.out
+
+python 3_calculate_augmented_model_outputs.py -i model_output_original.out -a parameter_sets_augmented.out -o model_output_augmented.out -e 0.1 -n 1000 -m ['pawn',10,'max',0.05]
+
+python 4_derive_sensitivity_indexes.py -i model_output_augmented.out -o sensitivity_indexes_augmented.out -n 1000 -m ['pawn',10,'max',0.05]
+```
+
+The output file for the Ishigami-Homa example using the **PAWN' method** contains six values each for the PAWN sensitivity index and the ratio that the statistic exceeded the critical value of the Kolmogorov-Smirnov test. The first three sensitivity estimates are for the three model parameters of the Ishigami-Homa function. The last three estimates are for the MVA augmented parameters z<sub>0</sub>, z<sub>1</sub>, and z<sub>2</sub>.
 
 The output should look like:
 ```ascii
